@@ -518,7 +518,7 @@ try {
   await fastify.listen({ port: PORT, host: '0.0.0.0' });
   console.log(`VLR // FEED → http://localhost:${PORT}`);
   console.log(`Dashboard:   http://localhost:${PORT}/`);
-  console.log(`Overlays:    /overlay/chat /gifts /events /stats /goal`);
+  console.log(`Overlays:    /overlay/chat /gifts /events /stats /goal /marquee /voice`);
 } catch (err) {
   console.error('Failed to start server:', err);
   process.exit(1);

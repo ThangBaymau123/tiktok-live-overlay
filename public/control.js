@@ -6,6 +6,7 @@ const OVERLAYS = [
   { id: "events", title: "Events", desc: "Follow / share / join feed phía trên." },
   { id: "stats",  title: "Stats",  desc: "Viewers, likes, diamonds, uptime." },
   { id: "goal",   title: "Goal",   desc: "Progress bar diamond/like." },
+  { id: "marquee", title: "Marquee", desc: "Ticker chạy dưới đáy — follow/gift/share/join cuộn ngang." },
   { id: "voice",  title: "Voice",  desc: "TTS tiếng Việt — đọc follow/big gift. Cần click activate.", utility: true },
 ];
 
@@ -49,11 +50,11 @@ function renderOverlayCards() {
   OVERLAYS.forEach((o) => {
     const url = `${location.origin}/overlay/${o.id}`;
     const card = document.createElement("div");
-    card.className = "overlay-card" + (o.game ? " is-game" : "");
+    card.className = "overlay-card" + (o.utility ? " is-utility" : "");
     card.innerHTML = `
       <div class="overlay-head">
         <h3>${o.title}</h3>
-        ${o.game ? '<span class="overlay-badge">game</span>' : ""}
+        ${o.utility ? '<span class="overlay-badge">utility</span>' : ""}
       </div>
       <div class="desc">${o.desc}</div>
       <div class="url">
