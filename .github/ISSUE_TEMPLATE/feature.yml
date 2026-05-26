@@ -1,0 +1,36 @@
+name: Feature request
+description: Đề xuất tính năng mới
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề / use case
+      description: Bạn đang gặp khó khăn gì? Hoặc tính năng này giúp gì?
+      placeholder: Khi stream tôi muốn...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Giải pháp đề xuất
+      placeholder: Có thể thêm 1 overlay /overlay/... hiển thị...
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Cách khác đã thử
+      placeholder: Tôi đã thử dùng X nhưng...
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Bạn cảm thấy mức ưu tiên?
+      options:
+        - Cao — Tôi cần để stream hàng ngày
+        - Trung bình — Nice to have
+        - Thấp — Idea cho tương lai
+    validations:
+      required: true

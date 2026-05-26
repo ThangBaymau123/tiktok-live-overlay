@@ -1,0 +1,15 @@
+/* Synthwave — 80s retro purple + orange + cyan. */
+:root {
+  --panel:        rgba(28, 14, 50, 0.55);
+  --panel-strong: rgba(28, 14, 50, 0.55);
+  --panel-soft:   rgba(28, 14, 50, 0.35);
+  --text:         #f0e0ff;
+  --text-strong:  #ffffff;
+  --text-muted:   #a89cc8;
+  --accent:       #6df0ff;
+  --accent-warm:  #ff8a4a;
+  --accent-success: #b3ff7a;
+  --accent-danger:  #ff5577;
+  --accent-gold:    #ffd23f;
+  --line: rgba(255, 138, 74, 0.30);
+}

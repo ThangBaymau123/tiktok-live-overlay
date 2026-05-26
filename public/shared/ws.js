@@ -61,9 +61,19 @@ function _fallback(user) {
 }
 
 // Apply preview background when ?bg=1 is set.
+// Also: inject a theme stylesheet when ?theme=name is set.
+const VALID_THEMES = new Set(["valorant", "cyberpunk", "pastel", "synthwave", "minimal"]);
 export function vlrPreview() {
-  if (new URLSearchParams(location.search).has("bg")) {
-    document.body.classList.add("preview");
+  const p = new URLSearchParams(location.search);
+  if (p.has("bg")) document.body.classList.add("preview");
+  const theme = p.get("theme");
+  if (theme && VALID_THEMES.has(theme)) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `/themes/${theme}.css`;
+    link.dataset.theme = theme;
+    // Place AFTER vlr.css so theme overrides win the cascade.
+    document.head.appendChild(link);
   }
 }
 

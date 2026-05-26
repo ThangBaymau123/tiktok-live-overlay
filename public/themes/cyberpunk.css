@@ -1,0 +1,15 @@
+/* Cyberpunk — neon magenta + cyan on near-black. */
+:root {
+  --panel:        rgba(12, 8, 24, 0.55);
+  --panel-strong: rgba(12, 8, 24, 0.55);
+  --panel-soft:   rgba(12, 8, 24, 0.35);
+  --text:         #e2dcff;
+  --text-strong:  #ffffff;
+  --text-muted:   #8a7fad;
+  --accent:       #00fff0;
+  --accent-warm:  #ff2bb0;
+  --accent-success: #b8ff5e;
+  --accent-danger:  #ff2bb0;
+  --accent-gold:    #ffe600;
+  --line: rgba(255, 43, 176, 0.32);
+}

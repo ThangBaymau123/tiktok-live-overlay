@@ -1,0 +1,68 @@
+name: Bug report
+description: Có gì đó không hoạt động đúng
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã report. Điền thông tin càng đầy đủ càng dễ fix.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Mô tả lỗi
+      description: Lỗi xảy ra như thế nào? Bạn đang làm gì khi gặp lỗi?
+      placeholder: Khi tôi mở overlay /overlay/chat thì...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Chạy `npm start`
+        2. Mở dashboard, connect tài khoản @...
+        3. Add overlay vào OBS
+        4. Thấy lỗi: ...
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kỳ vọng
+      placeholder: Tôi mong overlay sẽ hiển thị...
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Git tag hoặc commit SHA bạn đang dùng
+      placeholder: "v1.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: "node -v output, ví dụ v20.10.0"
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Console errors
+      description: Output của server hoặc browser console khi gặp lỗi
+      render: shell

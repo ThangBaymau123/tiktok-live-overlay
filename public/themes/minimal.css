@@ -1,0 +1,15 @@
+/* Minimal — monochrome, almost no color. Great cho stream cao cấp. */
+:root {
+  --panel:        rgba(20, 22, 26, 0.50);
+  --panel-strong: rgba(20, 22, 26, 0.50);
+  --panel-soft:   rgba(20, 22, 26, 0.30);
+  --text:         #d4d4d8;
+  --text-strong:  #fafafa;
+  --text-muted:   #8a8d95;
+  --accent:       #d4d4d8;
+  --accent-warm:  #e0c890;
+  --accent-success: #b8d4b8;
+  --accent-danger:  #d8a8a8;
+  --accent-gold:    #e0c890;
+  --line: rgba(212, 212, 216, 0.18);
+}

@@ -1,0 +1,15 @@
+/* Pastel — soft cream + pink + sage. Gentle daytime stream. */
+:root {
+  --panel:        rgba(58, 48, 64, 0.55);
+  --panel-strong: rgba(58, 48, 64, 0.55);
+  --panel-soft:   rgba(58, 48, 64, 0.35);
+  --text:         #f0e8e0;
+  --text-strong:  #ffffff;
+  --text-muted:   #b9a8b5;
+  --accent:       #b8c8e8;
+  --accent-warm:  #f0b8c8;
+  --accent-success: #c8e0b8;
+  --accent-danger:  #e0a0a8;
+  --accent-gold:    #f0d8a0;
+  --line: rgba(240, 184, 200, 0.28);
+}

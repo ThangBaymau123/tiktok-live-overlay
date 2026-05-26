@@ -1,0 +1,15 @@
+/* Valorant — signature red on dark navy. */
+:root {
+  --panel:        rgba(15, 25, 35, 0.55);
+  --panel-strong: rgba(15, 25, 35, 0.55);
+  --panel-soft:   rgba(15, 25, 35, 0.35);
+  --text:         #ECE8E1;
+  --text-strong:  #FFFFFF;
+  --text-muted:   #8a9aa8;
+  --accent:       #84e5f4;
+  --accent-warm:  #ff4655;
+  --accent-success: #6ee7b7;
+  --accent-danger:  #ff4655;
+  --accent-gold:    #ffce5a;
+  --line: rgba(132, 229, 244, 0.30);
+}

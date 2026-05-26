@@ -6,6 +6,7 @@ const OVERLAYS = [
   { id: "events", title: "Events", desc: "Follow / share / join feed phía trên." },
   { id: "stats",  title: "Stats",  desc: "Viewers, likes, diamonds, uptime." },
   { id: "goal",   title: "Goal",   desc: "Progress bar diamond/like." },
+  { id: "voice",  title: "Voice",  desc: "TTS tiếng Việt — đọc follow/big gift. Cần click activate.", utility: true },
 ];
 
 const el = (id) => document.getElementById(id);
@@ -69,14 +70,23 @@ function renderOverlayCards() {
     const t = e.target;
     if (!(t instanceof HTMLElement)) return;
     if (t.dataset.copy) {
-      const soundOn = document.getElementById("opt-sound")?.checked ? "&sound=1" : "";
-      navigator.clipboard.writeText(t.dataset.copy + (soundOn ? "?" + soundOn.slice(1) : "")).then(() => toast("URL copied"));
+      navigator.clipboard.writeText(buildUrl(t.dataset.copy, { preview: false }))
+        .then(() => toast("URL copied"));
     }
     if (t.dataset.open) {
-      const soundOn = document.getElementById("opt-sound")?.checked ? "&sound=1" : "";
-      window.open(t.dataset.open + "?bg=1" + soundOn, "_blank");
+      window.open(buildUrl(t.dataset.open, { preview: true }), "_blank");
     }
   });
+}
+
+// Compose URL with optional ?sound=1, ?theme=name, ?bg=1 (preview only).
+function buildUrl(baseUrl, { preview = false } = {}) {
+  const parts = [];
+  if (preview) parts.push("bg=1");
+  if (document.getElementById("opt-sound")?.checked) parts.push("sound=1");
+  const theme = document.getElementById("opt-theme")?.value;
+  if (theme) parts.push("theme=" + encodeURIComponent(theme));
+  return parts.length === 0 ? baseUrl : `${baseUrl}?${parts.join("&")}`;
 }
 
 // ── REST helpers ───────────────────────────────────────────────

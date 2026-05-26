@@ -433,6 +433,11 @@ await fastify.register(fastifyStatic, {
   index: ['index.html'],
 });
 
+// Explicit listing endpoint so dashboard can populate the theme dropdown.
+fastify.get('/api/themes', async () => ({
+  themes: ['valorant', 'cyberpunk', 'pastel', 'synthwave', 'minimal'],
+}));
+
 // Pretty URL for overlays (no trailing /).
 fastify.get('/overlay/:name', async (req, reply) => {
   return reply.sendFile(`overlay/${req.params.name}/index.html`);

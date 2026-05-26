@@ -1,0 +1,27 @@
+name: Question / Help
+description: Cần hỗ trợ setup hoặc dùng tool
+title: "[Help] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Trước khi mở issue, kiểm tra [README](../../blob/main/README.md) phần Troubleshooting.
+        Nếu chưa có câu trả lời, mô tả tình huống của bạn dưới đây.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Câu hỏi
+      placeholder: Làm thế nào để...?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Setup context
+      placeholder: |
+        - OS, Node version
+        - Stream platform (TikTok Live mobile / OBS / Streamlabs)
+        - Bước đã làm

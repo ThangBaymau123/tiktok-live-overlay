@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>VLR // VOICE</title>
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <style>
+    body { background: transparent; color: var(--text); font-family: "Inter", system-ui, sans-serif; }
+    .voice-hud {
+      position: fixed; top: 14px; left: 14px; right: 14px;
+      padding: 8px 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13px;
+    }
+    .voice-hud .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-success);
+    }
+    .voice-hud.muted .dot { background: var(--text-dim); }
+    .voice-hud .brand {
+      font-family: "Rajdhani", "Inter", sans-serif;
+      font-weight: 700; letter-spacing: 0.12em;
+      color: var(--text-strong);
+    }
+    .voice-hud .brand-accent { color: var(--accent-warm); }
+    .voice-hud .lang {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px; color: var(--text-muted);
+    }
+    .voice-hud .last {
+      flex: 1; min-width: 0;
+      color: var(--text);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .voice-hud .last:empty::before {
+      content: "Lắng nghe events…"; color: var(--text-dim); font-style: italic;
+    }
+    .voice-hint {
+      position: fixed; bottom: 14px; left: 14px; right: 14px;
+      padding: 10px 14px;
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 12px; color: var(--text-muted);
+      text-align: center;
+    }
+    .voice-hint b { color: var(--text); }
+    .activate {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--accent-warm);
+      color: #1a1d22;
+      border: none; border-radius: var(--r-md);
+      font: 600 12px "Inter", sans-serif;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .activate:hover { background: #d8aa75; }
+  </style>
+</head>
+<body>
+  <header class="voice-hud muted" id="hud">
+    <span class="dot"></span>
+    <span class="brand">VLR<span class="brand-accent">//</span>VOICE</span>
+    <span class="lang" id="lang">vi-VN</span>
+    <span class="last" id="last"></span>
+  </header>
+
+  <div class="voice-hint" id="hint">
+    Bấm <button class="activate" id="activate">Kích hoạt giọng đọc</button> để bật TTS (cần user gesture).
+    Sau đó add overlay này làm Browser Source trong OBS để nghe giọng đọc.
+  </div>
+
+  <script type="module" src="/overlay/voice/app.js"></script>
+</body>
+</html>

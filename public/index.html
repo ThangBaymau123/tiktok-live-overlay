@@ -108,7 +108,18 @@
           <span class="t-name">Sound effects</span>
           <span class="t-count">Web Audio</span>
         </label>
-        <div class="hint">Bật để mọi URL copy/open kèm <code>?sound=1</code> — tone nhẹ khi có gift / follow.</div>
+        <label class="field opt-theme">
+          <span class="field-label">Theme</span>
+          <select id="opt-theme">
+            <option value="">Default (calm)</option>
+            <option value="valorant">Valorant — red on navy</option>
+            <option value="cyberpunk">Cyberpunk — magenta + cyan</option>
+            <option value="pastel">Pastel — soft cream</option>
+            <option value="synthwave">Synthwave — retro purple</option>
+            <option value="minimal">Minimal — monochrome</option>
+          </select>
+        </label>
+        <div class="hint">URL copy/open sẽ tự kèm <code>?sound=1</code> hoặc <code>?theme=...</code> theo lựa chọn.</div>
       </div>
       <div class="overlay-cards" id="overlay-cards"></div>
     </section>

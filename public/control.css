@@ -128,9 +128,54 @@ body[data-state="disconnected"] .vlr-status-text { color: var(--accent-danger); 
     "log     log"; }
 }
 @media (max-width: 760px) {
-  .grid { grid-template-columns: 1fr; grid-template-areas:
-    "connect" "stats" "display" "goal" "overlays" "log";
-    padding: 16px; }
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "connect" "stats" "display" "goal" "overlays" "log";
+    padding: 12px;
+    gap: 12px;
+  }
+  .topbar { padding: 14px 16px; flex-wrap: wrap; gap: 8px; }
+  .topbar-left .tag.tagline { display: none; }   /* save horizontal space */
+  .topbar-right { gap: 8px; }
+  .logo { font-size: 17px; letter-spacing: 0.12em; }
+  .panel { padding: 16px 14px; }
+  .panel-title { font-size: 11px; margin-bottom: 12px; }
+
+  /* Larger touch targets */
+  .btn { padding: 12px 18px; font-size: 14px; min-height: 44px; }
+  .btn-tiny { padding: 8px 12px; font-size: 12px; }
+  input[type="text"], input[type="number"], select { padding: 12px; font-size: 16px; }
+  .input-wrap input { padding: 12px; font-size: 16px; }
+  .input-prefix { padding: 0 14px; font-size: 16px; }
+  .toggle { padding: 12px 14px; }
+  .toggle .t-name { font-size: 15px; }
+
+  /* Stats grid stays 3-col but tighter */
+  .stat-grid { gap: 6px; }
+  .stat { padding: 8px 8px; }
+  .stat .v { font-size: 20px; }
+  .stat .v.mono { font-size: 16px; }
+
+  /* Goal numbers stack vertically when narrow */
+  .goal-row { gap: 8px; }
+
+  /* Overlay cards full-width */
+  .overlay-cards { grid-template-columns: 1fr; }
+  .overlay-card { padding: 14px; }
+
+  /* Event log shorter on mobile */
+  .log { max-height: 280px; }
+  .log li { grid-template-columns: 54px 58px 1fr; padding: 6px 8px; font-size: 11px; }
+
+  .footer { padding: 14px 16px; flex-direction: column; gap: 6px; align-items: flex-start; }
+}
+
+/* Phones that are narrow but tall — adjust stat grid to 2 cols. */
+@media (max-width: 420px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-wide { grid-column: span 2; }
+  .stat .v { font-size: 22px; }
 }
 
 .panel-connect  { grid-area: connect; }
@@ -369,8 +414,14 @@ select { appearance: none; padding-right: 28px;
 }
 
 /* ── Overlay options ──────────────────────────────────────────── */
-.overlay-opts { margin-bottom: 14px; }
-.overlay-opts .hint { margin-top: 6px; }
+.overlay-opts {
+  display: flex; flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.overlay-opts .hint { margin-top: 4px; }
+.opt-theme { margin: 0; }
+.opt-theme select { width: 100%; }
 .overlay-opts code {
   font-family: "JetBrains Mono", monospace;
   background: var(--panel-soft);
