@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Syntax check server.js
+        run: node --check server.js
+
+      - name: Boot smoke test (5s)
+        env:
+          TIKTOK_USERNAME: "@username_here"
+          HTTP_PORT: "8090"
+        run: |
+          node server.js &
+          SERVER_PID=$!
+          sleep 5
+          echo "--- Health probes ---"
+          for url in / /api/status /control.js /shared/ws.js /shared/sound.js \
+                    /overlay/chat /overlay/gifts /overlay/events /overlay/stats /overlay/goal \
+                    /overlay/boss /overlay/quests /overlay/spotlight; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:8090$url")
+            echo "  $code  $url"
+            if [ "$code" != "200" ]; then
+              echo "FAIL: $url returned $code"
+              kill $SERVER_PID 2>/dev/null || true
+              exit 1
+            fi
+          done
+          echo "--- REST API ---"
+          curl -s -X POST -H 'Content-Type: application/json' \
+            -d '{"type":"diamonds","target":500,"label":"CI Test"}' \
+            "http://localhost:8090/api/goal" | grep -q '"ok":true' || { kill $SERVER_PID; exit 1; }
+          kill $SERVER_PID 2>/dev/null || true
+          wait $SERVER_PID 2>/dev/null || true
+          echo "✓ All endpoints OK"

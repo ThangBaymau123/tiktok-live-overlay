@@ -16,29 +16,62 @@
     ╚═══╝  ╚══════╝╚═╝  ╚═╝ ╚═╝    ╚══════╝╚═╝     ╚══════╝╚══════╝╚═════╝
 ```
 
-### TikTok Live overlay studio — Valorant tactical HUD aesthetic
+### TikTok Live overlay studio with gamification — for OBS Browser Sources
 
-Multi-overlay browser sources cho OBS / Streamlabs. Dashboard kiểm soát username, mục tiêu, stats — tất cả realtime.
+Dashboard + 8 overlay realtime cho streamer TikTok Live. Co-op mini-games (Boss Battle, Quest Board, Spotlight) kích thích interaction & gift mà không vi phạm policy gambling.
 
-[Quick start](#-quick-start) · [Overlays](#-overlays) · [Dashboard](#-dashboard) · [API](#-rest-api) · [Customization](#-customization) · [Contributing](#-contributing)
+[Quick start](#quick-start) · [Overlays](#overlays) · [Games](#games) · [Dashboard](#dashboard) · [API](#rest-api) · [Customization](#customization)
 
 ---
 
 </div>
 
+## Preview
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/dashboard.png" alt="Dashboard" /></td>
+    <td><img src="docs/screenshots/boss.png" alt="Boss Battle overlay" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Dashboard</b> — connect, toggle event types, set goal, copy overlay URLs</sub></td>
+    <td align="center"><sub><b>Boss Battle</b> — co-op mini-game: viewer chung tay đánh boss bằng like/gift</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/chat.png" alt="Chat overlay" /></td>
+    <td><img src="docs/screenshots/quests.png" alt="Quests overlay" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Chat</b> — bình luận realtime, mention/hashtag highlight, anti-OOM rate limit</sub></td>
+    <td align="center"><sub><b>Quest Board</b> — 4 missions co-op, target scale theo cycle</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/stats.png" alt="Stats overlay" /></td>
+    <td><img src="docs/screenshots/goal.png" alt="Goal overlay" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Stats</b> — HUD viewers/likes/diamonds/comments/follows/shares/uptime</sub></td>
+    <td align="center"><sub><b>Goal</b> — progress bar diamond/like với animation complete</sub></td>
+  </tr>
+</table>
+
 ## Tính năng
 
 | Module      | Mô tả                                                                       |
 | ----------- | --------------------------------------------------------------------------- |
-| **Dashboard** | Đổi username, set goal, xem stats live, copy/open overlay URL — qua browser  |
-| **Chat**      | Bình luận realtime, highlight `@mention` + `#hashtag`, badge MOD/QUESTION    |
-| **Gifts**     | Alert lớn center stage + diamond rain + top gifter podium 5 người           |
-| **Events**    | Follow / share / join kill-feed phía trên (Valorant kill-feed style)        |
-| **Stats**     | HUD tactical với viewers, likes, diamonds, comments, follows, shares, uptime |
-| **Goal**     | Progress bar diamond/like goal với animation hoàn thành                      |
-| **Stack**    | Node.js · [tiktok-live-connector](https://github.com/zerodytrash/TikTok-Live-Connector) · Fastify · vanilla JS · WebSocket |
+| **Dashboard**    | Đổi username, set goal, xem stats live, copy/open overlay URL — qua browser  |
+| **Chat**         | Bình luận realtime, highlight `@mention` + `#hashtag`, badge MOD/ASK    |
+| **Gifts**        | Alert lớn center stage + top gifter podium 5 người           |
+| **Events**       | Follow / share / join feed phía trên          |
+| **Stats**        | HUD tactical với viewers, likes, diamonds, comments, follows, shares, uptime |
+| **Goal**         | Progress bar diamond/like goal với animation hoàn thành                      |
+| **Boss Battle** ⚔️ | Co-op mini-game — viewer chung tay đánh boss với 10 sprite + 6 theme |
+| **Quest Board** ⚒️ | 4 missions song song, complete → cycle mới với target ×1.4         |
+| **Spotlight** ✨ | Pin gift lớn / follow ra center stage 4-5s              |
+| **Sound effects** | Web Audio synth — gentle tones cho gift/follow/defeat (no .mp3 deps) |
+| **Stack**         | Node.js · [tiktok-live-connector](https://github.com/zerodytrash/TikTok-Live-Connector) (vendored) · Fastify · vanilla JS · WebSocket |
 
-Không có build step. Không node_modules. Chỉnh CSS là apply ngay.
+Không có build step. Frontend là vanilla ES modules. Chỉnh CSS là apply ngay.
 
 ---
 
@@ -52,8 +85,8 @@ Không có build step. Không node_modules. Chỉnh CSS là apply ngay.
 ### Cài đặt
 
 ```bash
-git clone https://github.com/your-handle/vlr-feed.git
-cd vlr-feed
+git clone https://github.com/ThangBaymau123/tiktok-live-overlay.git
+cd tiktok-live-overlay
 npm install
 npm start
 ```
@@ -102,6 +135,41 @@ Thêm `?bg=1` vào URL để xem preview với background (không trong suốt) 
 3. Width × Height = theo bảng trên
 4. **Shutdown source when not visible** → OFF
 5. **Refresh browser when scene becomes active** → ON
+
+---
+
+## Games
+
+3 mini-games co-op kích thích interaction — đều **không có PvP / không win-lose binary** để tránh policy moderation TikTok về gambling.
+
+### Boss Battle (`/overlay/boss`)
+
+Viewer cùng đánh boss qua các action thường:
+
+| Event | Damage |
+| ----- | ------ |
+| Like  | +1 |
+| Chat  | +2 |
+| Share | +30 |
+| Follow | +50 |
+| Gift  | +10 × 💎 |
+
+- 10 boss sprites khác nhau (Microsoft Fluent Emoji 3D) — Ogre, Ghost, Tiger, Dragon, Alien, T-Rex…
+- HP scale ×1.5 mỗi level — vô tận
+- Top Hunters leaderboard realtime
+- URL params: `?hp=500` (custom starting HP) · `?sound=1` (enable audio)
+
+### Quest Board (`/overlay/quests`)
+
+4 missions song song từ pool 11 templates (likes/comments/gifts/follows/shares/any). Hoàn thành 1 → mission mới spawn ngay. Clear all 4 → cycle next với target ×1.4.
+
+- URL params: `?slots=6` (6 missions cùng lúc thay vì 4)
+
+### Spotlight (`/overlay/spotlight`)
+
+Pin gift lớn hoặc follow lên center stage 4.5s. Background-friendly — chạy chung với overlay khác.
+
+- URL params: `?diamonds=50` (threshold gift) · `?follows=0` (tắt follow) · `?hold=6000` (thời gian hold ms)
 
 ---
 
