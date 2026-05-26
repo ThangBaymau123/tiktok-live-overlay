@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>VLR // GIFTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <link rel="stylesheet" href="/overlay/gifts/style.css" />
+</head>
+<body>
+  <header class="vlr-hud">
+    <div class="left">
+      <span class="brand">VLR<span class="brand-accent">//</span>GIFTS</span>
+      <span class="divider"></span>
+      <span class="mono" id="target">@—</span>
+    </div>
+    <div class="right">
+      <span class="vlr-status-dot"></span>
+      <span class="vlr-status-text" id="status-text">Standby</span>
+    </div>
+  </header>
+
+  <section class="alert" id="alert" aria-hidden="true">
+    <div class="alert-row">
+      <div class="alert-avatar" id="alert-avatar"></div>
+      <div class="alert-info">
+        <div class="alert-tag">Gift</div>
+        <div class="alert-user" id="alert-user">—</div>
+        <div class="alert-gift" id="alert-gift">—</div>
+      </div>
+      <div class="alert-combo">
+        <div class="combo-x">×</div>
+        <div class="combo-n" id="alert-combo">1</div>
+      </div>
+    </div>
+    <div class="alert-foot">
+      <span class="diamonds" id="alert-diamonds">0 💎</span>
+    </div>
+  </section>
+
+  <aside class="podium" id="podium">
+    <div class="podium-title">Top gifters</div>
+    <ol class="podium-list" id="podium-list"></ol>
+  </aside>
+
+  <script type="module" src="/overlay/gifts/app.js"></script>
+</body>
+</html>

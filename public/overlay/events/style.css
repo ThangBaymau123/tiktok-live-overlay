@@ -1,0 +1,90 @@
+.stream {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 28px auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--r-md);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  animation: event-in 240ms ease-out both;
+  will-change: transform, opacity;
+}
+.event.bye { animation: event-out 220ms ease-in forwards; }
+
+@keyframes event-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes event-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+.event.is-follow { border-left-color: var(--accent-success); }
+.event.is-follow .verb { color: var(--accent-success); }
+
+.event.is-share  { border-left-color: var(--accent-warm); }
+.event.is-share  .verb { color: var(--accent-warm); }
+
+.event.is-join   { border-left-color: var(--accent); }
+.event.is-join   .verb { color: var(--accent); }
+
+.event .avatar-mini {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.event .avatar-mini img,
+.event .avatar-mini .vlr-avatar-fallback {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  background: var(--panel);
+  display: grid; place-items: center;
+  font-family: "JetBrains Mono", "Share Tech Mono", monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.event .icon { display: none; }  /* drop the diamond accent; verb color is enough */
+
+.event .name {
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-width: 220px;
+}
+
+.event .verb {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+
+.event .extra {
+  font-family: "JetBrains Mono", "Share Tech Mono", monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+}

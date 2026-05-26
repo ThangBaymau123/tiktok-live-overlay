@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>VLR // QUESTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <link rel="stylesheet" href="/overlay/quests/style.css" />
+</head>
+<body>
+  <section class="board">
+    <header class="board-head">
+      <div class="board-left">
+        <span class="board-label">Mission Board</span>
+        <span class="board-cycle" id="cycle">Cycle 1</span>
+      </div>
+      <div class="board-right">
+        <span class="board-stat">Cleared <b id="cleared">0</b></span>
+      </div>
+    </header>
+
+    <ol class="quest-list" id="quest-list"></ol>
+
+    <div class="board-foot">
+      <span class="hint">Cùng cộng đồng hoàn thành mọi nhiệm vụ — không có thua, chỉ có tiến độ.</span>
+    </div>
+
+    <div class="cycle-splash" id="cycle-splash" aria-hidden="true">
+      <div class="cycle-splash-title">All Missions Cleared</div>
+      <div class="cycle-splash-sub" id="cycle-splash-sub">—</div>
+    </div>
+  </section>
+
+  <script type="module" src="/overlay/quests/app.js"></script>
+</body>
+</html>

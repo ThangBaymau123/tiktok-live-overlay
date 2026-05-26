@@ -1,0 +1,32 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Vendor: keep src/ and dist/ committed so the project runs without
+# rebuilding the lib. Only ignore the vendor's own dependency tree.
+vendor/*/node_modules/
+vendor/*/package-lock.json
+vendor/*/pnpm-lock.yaml
+
+# Local config + secrets
+.env
+.env.local
+config.json
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# OS / agent state
+.remember/

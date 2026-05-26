@@ -1,0 +1,148 @@
+/* ──────────────────────────────────────────────────────────────────
+   VLR // FEED — shared design tokens for overlays (calm tone v3).
+   Warm dark panel + muted accent. No glow, no scanlines, no caps drama.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: transparent;
+  --panel: rgba(33, 37, 44, 0.88);
+  --panel-strong: rgba(33, 37, 44, 0.96);
+  --panel-soft: rgba(33, 37, 44, 0.55);
+
+  --text: #c2bfb7;
+  --text-strong: #d9d6cd;
+  --text-muted: #8a8d95;
+  --text-dim: #5a5d63;
+
+  --accent: #8aa9b9;          /* muted blue-gray */
+  --accent-warm: #c89a6a;     /* amber */
+  --accent-success: #88a989;
+  --accent-danger: #b87878;
+  --accent-gold: #c4a875;
+
+  --line: rgba(138, 169, 185, 0.18);
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+  overflow: hidden;
+}
+
+/* ?bg=1 preview background. */
+body.preview {
+  background: linear-gradient(180deg, #15171a, #1a1d22 60%, #15171a);
+}
+
+/* Top HUD — minimal, single accent line. */
+.vlr-hud {
+  position: fixed;
+  top: 14px; left: 14px; right: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  z-index: 20;
+}
+.vlr-hud .brand {
+  font-family: "Rajdhani", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--text-strong);
+}
+.vlr-hud .brand-accent { color: var(--accent-warm); }
+.vlr-hud .divider { width: 1px; height: 12px; background: var(--line); margin: 0 8px; }
+.vlr-hud .mono {
+  font-family: "JetBrains Mono", "Share Tech Mono", monospace;
+  color: var(--accent);
+  font-size: 12px;
+}
+.vlr-hud .left, .vlr-hud .right { display: flex; align-items: center; gap: 8px; }
+
+.vlr-status-dot {
+  width: 7px; height: 7px;
+  background: var(--text-dim);
+  border-radius: 50%;
+  transition: background 200ms;
+}
+.vlr-status-text {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+body[data-state="connected"]    .vlr-status-dot  { background: var(--accent-success); }
+body[data-state="connected"]    .vlr-status-text { color: var(--accent-success); }
+body[data-state="reconnecting"] .vlr-status-dot  { background: var(--accent-gold); }
+body[data-state="reconnecting"] .vlr-status-text { color: var(--accent-gold); }
+body[data-state="disconnected"] .vlr-status-dot  { background: var(--accent-danger); }
+body[data-state="disconnected"] .vlr-status-text { color: var(--accent-danger); }
+
+/* Round avatar. */
+.vlr-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.vlr-avatar img,
+.vlr-avatar .vlr-avatar-fallback {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid; place-items: center;
+  font-family: "JetBrains Mono", "Share Tech Mono", monospace;
+  font-size: 11px; font-weight: 600;
+  color: var(--text-muted);
+  background: var(--panel-strong);
+}
+
+/* Card — flat, just a thin left accent. */
+.vlr-card {
+  position: relative;
+  background: var(--panel);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 8px 12px;
+}
+.vlr-card.is-gift  { border-left-color: var(--accent-gold); }
+.vlr-card.is-red   { border-left-color: var(--accent-danger); }
+.vlr-card.is-green { border-left-color: var(--accent-success); }
+
+/* Animations — gentle, no skew/blur. */
+@keyframes vlr-slide-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes vlr-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vlr-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.vlr-anim-slide { animation: vlr-slide-in 200ms ease-out both; }
+.vlr-anim-fade  { animation: vlr-fade-in  220ms ease-out both; }
+.vlr-leaving    { animation: vlr-fade-out 180ms ease-in forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vlr-anim-slide, .vlr-anim-fade, .vlr-leaving { animation: none !important; }
+}

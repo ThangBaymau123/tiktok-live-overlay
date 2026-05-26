@@ -1,0 +1,75 @@
+.goal {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 65vw);
+  padding: 12px 18px 10px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  z-index: 10;
+}
+
+.goal-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 8px;
+}
+.goal-label {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.goal-numbers {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-strong);
+}
+.goal-numbers #goal-current { color: var(--accent-gold); }
+.goal-sep   { margin: 0 4px; color: var(--text-muted); font-weight: 400; }
+.goal-unit  { margin-left: 4px; font-size: 14px; }
+
+.goal-track {
+  position: relative;
+  height: 10px;
+  background: var(--panel-soft);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.goal-fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--accent-gold);
+  border-radius: 5px;
+  transition: width 600ms cubic-bezier(.2,.8,.2,1);
+}
+.goal-pct {
+  position: absolute;
+  right: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-family: "JetBrains Mono", "Share Tech Mono", monospace;
+  font-weight: 500;
+  font-size: 10px;
+  color: var(--text-strong);
+  background: rgba(33, 37, 44, 0.85);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.goal-foot {
+  margin-top: 6px;
+  display: flex; justify-content: flex-end;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.goal-status { color: var(--accent); font-weight: 500; }
+
+.goal.complete .goal-fill   { background: var(--accent-success); }
+.goal.complete .goal-status { color: var(--accent-success); }
+.goal.complete .goal-label  { color: var(--accent-gold); }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>VLR // BOSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <link rel="stylesheet" href="/overlay/boss/style.css" />
+</head>
+<body>
+  <section class="arena" id="arena">
+    <header class="boss-bar">
+      <div class="boss-bar-head">
+        <span class="boss-label">Boss</span>
+        <span class="boss-name" id="boss-name">Lvl 1 · Tinh Linh Lửa</span>
+        <span class="boss-hp-text"><span id="hp-cur">300</span> / <span id="hp-max">300</span></span>
+      </div>
+      <div class="boss-bar-track"><div class="boss-bar-fill" id="hp-fill"></div></div>
+    </header>
+
+    <div class="boss-stage" id="boss-stage">
+      <div class="boss-sprite" id="boss-sprite" aria-label="boss" data-theme="fire">
+        <div class="boss-aura"></div>
+        <img class="boss-img" id="boss-img" alt="boss" />
+      </div>
+      <div class="dmg-layer" id="dmg-layer"></div>
+    </div>
+
+    <aside class="hunters">
+      <div class="hunters-title">Top Hunters</div>
+      <ol class="hunters-list" id="hunters-list"></ol>
+    </aside>
+
+    <div class="rules">
+      <span><b>Like</b> +1</span>
+      <span><b>Chat</b> +2</span>
+      <span><b>Share</b> +30</span>
+      <span><b>Follow</b> +50</span>
+      <span><b>Gift</b> +10×💎</span>
+    </div>
+
+    <div class="defeat" id="defeat" aria-hidden="true">
+      <div class="defeat-title">Boss Defeated!</div>
+      <div class="defeat-sub" id="defeat-sub">Top Hunter: —</div>
+    </div>
+  </section>
+
+  <script type="module" src="/overlay/boss/app.js"></script>
+</body>
+</html>

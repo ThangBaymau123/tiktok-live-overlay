@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>VLR // CHAT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <link rel="stylesheet" href="/overlay/chat/style.css" />
+</head>
+<body>
+  <header class="vlr-hud">
+    <div class="left">
+      <span class="brand">VLR<span class="brand-accent">//</span>CHAT</span>
+      <span class="divider"></span>
+      <span class="mono" id="target">@—</span>
+    </div>
+    <div class="right">
+      <span class="vlr-status-dot"></span>
+      <span class="vlr-status-text" id="status-text">Standby</span>
+    </div>
+  </header>
+
+  <main class="feed" id="feed" aria-live="polite"></main>
+
+  <script type="module" src="/overlay/chat/app.js"></script>
+</body>
+</html>

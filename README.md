@@ -1,0 +1,294 @@
+<!--
+  ─────────────────────────────────────────────────────────────
+  VLR // FEED  —  README
+  Production-grade TikTok Live overlay studio.
+  ─────────────────────────────────────────────────────────────
+-->
+
+<div align="center">
+
+```
+  ██╗   ██╗██╗     ██████╗      ██╗██╗     ███████╗███████╗███████╗██████╗
+  ██║   ██║██║     ██╔══██╗    ██╔╝██║     ██╔════╝██╔════╝██╔════╝██╔══██╗
+  ██║   ██║██║     ██████╔╝   ██╔╝ ██║     █████╗  █████╗  █████╗  ██║  ██║
+  ╚██╗ ██╔╝██║     ██╔══██╗  ██╔╝  ██║     ██╔══╝  ██╔══╝  ██╔══╝  ██║  ██║
+   ╚████╔╝ ███████╗██║  ██║ ██╔╝   ███████╗██║     ███████╗███████╗██████╔╝
+    ╚═══╝  ╚══════╝╚═╝  ╚═╝ ╚═╝    ╚══════╝╚═╝     ╚══════╝╚══════╝╚═════╝
+```
+
+### TikTok Live overlay studio — Valorant tactical HUD aesthetic
+
+Multi-overlay browser sources cho OBS / Streamlabs. Dashboard kiểm soát username, mục tiêu, stats — tất cả realtime.
+
+[Quick start](#-quick-start) · [Overlays](#-overlays) · [Dashboard](#-dashboard) · [API](#-rest-api) · [Customization](#-customization) · [Contributing](#-contributing)
+
+---
+
+</div>
+
+## Tính năng
+
+| Module      | Mô tả                                                                       |
+| ----------- | --------------------------------------------------------------------------- |
+| **Dashboard** | Đổi username, set goal, xem stats live, copy/open overlay URL — qua browser  |
+| **Chat**      | Bình luận realtime, highlight `@mention` + `#hashtag`, badge MOD/QUESTION    |
+| **Gifts**     | Alert lớn center stage + diamond rain + top gifter podium 5 người           |
+| **Events**    | Follow / share / join kill-feed phía trên (Valorant kill-feed style)        |
+| **Stats**     | HUD tactical với viewers, likes, diamonds, comments, follows, shares, uptime |
+| **Goal**     | Progress bar diamond/like goal với animation hoàn thành                      |
+| **Stack**    | Node.js · [tiktok-live-connector](https://github.com/zerodytrash/TikTok-Live-Connector) · Fastify · vanilla JS · WebSocket |
+
+Không có build step. Không node_modules. Chỉnh CSS là apply ngay.
+
+---
+
+## Quick start
+
+### Yêu cầu
+
+- **Node.js 18+** (đã test trên 25)
+- Tài khoản TikTok đang **LIVE**
+
+### Cài đặt
+
+```bash
+git clone https://github.com/your-handle/vlr-feed.git
+cd vlr-feed
+npm install
+npm start
+```
+
+Hoặc dev mode (auto-reload khi sửa file):
+
+```bash
+npm run dev
+```
+
+Mở dashboard: <http://localhost:8080>
+
+### Cấu hình môi trường (tùy chọn)
+
+```bash
+cp .env.example .env
+```
+
+```dotenv
+TIKTOK_USERNAME=@your_target   # auto-connect khi server khởi động
+HTTP_PORT=8080
+```
+
+> Khi bạn đổi username từ dashboard, server sẽ lưu vào `config.json` — lần sau khởi động sẽ tự kết nối lại tài khoản đó. `.env` chỉ dùng làm giá trị mặc định ban đầu.
+
+---
+
+## Overlays
+
+Mỗi overlay là 1 URL. Add từng cái vào OBS Browser Source với canvas 1920×1080.
+
+| Overlay   | URL                                  | Khuyến nghị vị trí           |
+| --------- | ------------------------------------ | ----------------------------- |
+| Chat      | `http://localhost:8080/overlay/chat`  | Góc dưới trái, 460×800        |
+| Gifts     | `http://localhost:8080/overlay/gifts` | Toàn màn hình, 1920×1080      |
+| Events    | `http://localhost:8080/overlay/events`| Top center, 1200×140          |
+| Stats     | `http://localhost:8080/overlay/stats` | Dưới giữa, 1200×120           |
+| Goal      | `http://localhost:8080/overlay/goal`  | Trên giữa, 800×100            |
+
+Thêm `?bg=1` vào URL để xem preview với background (không trong suốt) — tiện cho debug ngoài OBS.
+
+### Thêm overlay vào OBS
+
+1. **+** → **Browser** → New
+2. URL = một trong những URL trên
+3. Width × Height = theo bảng trên
+4. **Shutdown source when not visible** → OFF
+5. **Refresh browser when scene becomes active** → ON
+
+---
+
+## Dashboard
+
+Truy cập `http://localhost:8080`:
+
+- **Connection** — nhập username TikTok, bấm `CONNECT`. Bấm `DISCONNECT` để ngắt.
+- **Live Stats** — viewers, likes, diamonds, comments, follows, shares, uptime cập nhật realtime.
+- **Stream Goal** — đặt nhãn, chọn metric (diamonds/likes), nhập target. Tất cả overlay `goal` sẽ cập nhật.
+- **OBS Browser Sources** — danh sách overlay với nút COPY URL và OPEN preview.
+- **Event Log** — 60 event gần nhất, mã màu theo type.
+
+Server ghi cấu hình vào `config.json` — restart vẫn nhớ username và goal.
+
+---
+
+## REST API
+
+| Endpoint               | Method | Body                                                  |
+| ---------------------- | ------ | ------------------------------------------------------ |
+| `/api/status`         | GET    | —                                                      |
+| `/api/connect`        | POST   | `{"username": "@target"}`                              |
+| `/api/disconnect`     | POST   | —                                                      |
+| `/api/goal`           | POST   | `{"type": "diamonds\|likes", "target": 1000, "label": "..."}` |
+| `/api/reset-stats`    | POST   | —                                                      |
+| `/ws`                 | WS     | Server → client broadcasts events as JSON              |
+
+Ví dụ thao tác qua curl:
+
+```bash
+curl -X POST -H 'Content-Type: application/json' \
+  -d '{"username":"@tv_asahi_news"}' \
+  http://localhost:8080/api/connect
+
+curl http://localhost:8080/api/status | jq .stats
+```
+
+### WebSocket message types
+
+```json
+{ "type": "hello",    "config": {...}, "connection_state": "...", "stats": {...}, "goal": {...} }
+{ "type": "status",   "state": "connected|reconnecting|disconnected|connecting|idle", "user": "@..." }
+{ "type": "comment",  "user": {...}, "comment": "..." }
+{ "type": "gift",     "user": {...}, "gift": { "name", "image", "diamond_count", "repeat_count", "total_diamonds", "value_usd" } }
+{ "type": "follow",   "user": {...} }
+{ "type": "share",    "user": {...}, "users_joined": 0 }
+{ "type": "join",     "user": {...}, "member_count": 0 }
+{ "type": "like",     "user": {...}, "count": 1, "total": 0 }
+{ "type": "viewers",  "total": 0, "anonymous": 0 }
+{ "type": "stats",    "stats": {...}, "goal": {...} }
+{ "type": "goal_config", "goal": {...} }
+```
+
+---
+
+## Customization
+
+### Đổi bảng màu
+
+Sửa biến CSS đầu file `public/shared/vlr.css`:
+
+```css
+:root {
+  --red:  #ff4655;  /* signature red */
+  --cyan: #84e5f4;  /* radiant tech */
+  --gold: #ffce5a;  /* gift accent */
+}
+```
+
+### Logic highlight comment
+
+Sửa hàm `classifyComment()` trong `public/overlay/chat/app.js`:
+
+```js
+function classifyComment(comment, user) {
+  if (user?.is_moderator) return { tag: "MOD", variant: "is-gift" };
+  if (comment.trim().endsWith("?")) return { tag: "QUESTION", variant: null };
+  if (/cháy|huyền thoại|gg/i.test(comment)) return { tag: "HYPE", variant: "is-red" };
+  return { tag: "CHAT", variant: null };
+}
+```
+
+`variant` ∈ `is-gift` (gold) · `is-red` · `is-green` · `null`.
+
+### Tốc độ animation
+
+`public/shared/vlr.css` có keyframes `vlr-slide-in`, `vlr-pop`, `vlr-rise`. Đổi `duration` trong các class `.vlr-anim-*`.
+
+### Throttle stats broadcast
+
+Server chỉ flush stats mỗi 500ms (config trong `server.js` qua `Hub.STATS_FLUSH_INTERVAL_MS`). Nếu bạn cần realtime hơn → giảm xuống 250ms, hoặc tăng lên 1000ms để tiết kiệm bandwidth khi stream rất bận.
+
+### Sửa lib TikTok-Live-Connector
+
+Lib được vendor sẵn trong `vendor/tiktok-live-connector/`. Toàn bộ source (`src/`) và build output (`dist/`) đều có trong repo. `package.json` trỏ tới local path qua `file:./vendor/tiktok-live-connector`, nên `npm install` sẽ symlink chứ không tải từ npm registry.
+
+Sửa lib → rebuild:
+
+```bash
+npm run vendor:rebuild   # cài deps của lib + build TS → dist/
+```
+
+Lý do vendor:
+- Source visible & modifiable — fix bug tại chỗ
+- Không phụ thuộc npm registry uptime
+- Khi TikTok đổi internal API, ta có thể patch ngay mà không đợi maintainer release
+
+---
+
+## Cấu trúc dự án
+
+```
+.
+├── server.js                # Fastify + tiktok-live-connector bridge
+├── package.json
+├── .env.example
+├── config.json              # auto-generated, persists username + goal
+├── vendor/
+│   └── tiktok-live-connector/   # Vendored lib source (src + dist committed)
+└── public/
+    ├── index.html           # Dashboard
+    ├── control.css
+    ├── control.js
+    ├── shared/
+    │   ├── vlr.css          # Design tokens + primitives
+    │   └── ws.js            # WS client + DOM helpers
+    └── overlay/
+        ├── chat/      (index.html, style.css, app.js)
+        ├── gifts/     (index.html, style.css, app.js)
+        ├── events/    (index.html, style.css, app.js)
+        ├── stats/     (index.html, style.css, app.js)
+        └── goal/      (index.html, style.css, app.js)
+```
+
+---
+
+## Troubleshooting
+
+<details>
+<summary><b>Server log báo "is not capable of going LIVE"</b></summary>
+
+Tài khoản chưa từng live hoặc đang không live. Đợi tài khoản bật live rồi server sẽ tự reconnect.
+</details>
+
+<details>
+<summary><b>OBS không hiển thị overlay (trắng đen)</b></summary>
+
+- Đảm bảo `server.py` đang chạy
+- Browser Source URL đúng port (8080 mặc định)
+- Tick **Shutdown source when not visible** = OFF
+- Right-click source → Properties → Refresh
+</details>
+
+<details>
+<summary><b>WebSocket cứ disconnect liên tục</b></summary>
+
+Server có heartbeat 30s. Nếu vẫn rớt: check firewall, hoặc đổi port qua `HTTP_PORT` trong `.env`.
+</details>
+
+<details>
+<summary><b>Gift không hiện</b></summary>
+
+TikTokLive lọc gift streakable trong khi đang streak để giảm noise — gift sẽ chỉ hiện 1 lần khi streak kết thúc, với `repeat_count` là tổng.
+</details>
+
+---
+
+## Contributing
+
+PR welcome. Ý tưởng đang để dành:
+
+- [ ] Sound effect khi gift lớn (Howler.js)
+- [ ] TTS đọc tên người follow / gift (Web Speech API)
+- [ ] Custom overlay layout từ dashboard (drag-and-drop)
+- [ ] Multi-stream (theo dõi nhiều tài khoản cùng lúc)
+- [ ] Docker compose để chạy 1-shot
+- [ ] Translation EN / JP
+
+---
+
+## License
+
+MIT — xem [LICENSE](./LICENSE).
+
+## Acknowledgements
+
+- [@zerodytrash/TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector) — Node.js TikTok Live client
+- [Fastify](https://fastify.dev/) — HTTP + WebSocket server
+- Riot Games — Valorant design language inspiration (không liên quan / không endorse)

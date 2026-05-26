@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>VLR // GOAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <link rel="stylesheet" href="/overlay/goal/style.css" />
+</head>
+<body>
+  <section class="goal" id="goal">
+    <header class="goal-head">
+      <span class="goal-label" id="goal-label">Stream goal</span>
+      <span class="goal-numbers">
+        <span id="goal-current">0</span>
+        <span class="goal-sep">/</span>
+        <span id="goal-target">0</span>
+        <span class="goal-unit" id="goal-unit">💎</span>
+      </span>
+    </header>
+
+    <div class="goal-track">
+      <div class="goal-fill" id="goal-fill"></div>
+      <div class="goal-pct" id="goal-pct">0%</div>
+    </div>
+
+    <footer class="goal-foot">
+      <span class="goal-status" id="goal-status">Locked in</span>
+    </footer>
+  </section>
+
+  <script type="module" src="/overlay/goal/app.js"></script>
+</body>
+</html>

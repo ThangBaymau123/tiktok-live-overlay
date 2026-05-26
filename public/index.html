@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VLR // FEED — Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/vlr.css" />
+  <link rel="stylesheet" href="/control.css" />
+</head>
+<body class="dashboard">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">VLR<span class="accent">//</span>FEED</div>
+      <span class="tag tagline">TikTok Live Studio</span>
+    </div>
+    <div class="topbar-right">
+      <span class="vlr-status-dot"></span>
+      <span class="vlr-status-text" id="status-text">Standby</span>
+      <span class="mono" id="status-target">@—</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel panel-connect">
+      <h2 class="panel-title">Connection</h2>
+      <form id="connect-form" class="connect-form">
+        <label class="field">
+          <span class="field-label">TikTok username</span>
+          <div class="input-wrap">
+            <span class="input-prefix">@</span>
+            <input id="username" type="text" placeholder="username" autocomplete="off" spellcheck="false" />
+          </div>
+        </label>
+        <div class="connect-actions">
+          <button type="submit" class="btn btn-primary" id="btn-connect">Connect</button>
+          <button type="button" class="btn btn-ghost" id="btn-disconnect">Disconnect</button>
+        </div>
+        <div class="hint" id="connect-hint">Nhập username TikTok đang LIVE rồi bấm Connect.</div>
+      </form>
+    </section>
+
+    <section class="panel panel-stats">
+      <h2 class="panel-title">Live stats</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Viewers</div>  <div class="v" id="s-viewers">0</div></div>
+        <div class="stat"><div class="k">Likes</div>    <div class="v red" id="s-likes">0</div></div>
+        <div class="stat"><div class="k">Diamonds</div> <div class="v gold" id="s-diamonds">0</div></div>
+        <div class="stat"><div class="k">Comments</div> <div class="v cyan" id="s-comments">0</div></div>
+        <div class="stat"><div class="k">Follows</div>  <div class="v green" id="s-follows">0</div></div>
+        <div class="stat"><div class="k">Shares</div>   <div class="v red" id="s-shares">0</div></div>
+        <div class="stat stat-wide"><div class="k">Session uptime</div> <div class="v mono" id="s-uptime">00:00:00</div></div>
+      </div>
+      <button class="btn btn-tiny" id="btn-reset-stats">Reset stats</button>
+    </section>
+
+    <section class="panel panel-display">
+      <h2 class="panel-title">Display</h2>
+      <div class="toggle-list" id="display-toggles">
+        <label class="toggle"><input type="checkbox" data-key="comments"/><span class="t-name">Comments</span><span class="t-count" id="t-comments">0</span></label>
+        <label class="toggle"><input type="checkbox" data-key="gifts"/><span class="t-name">Gifts</span><span class="t-count" id="t-gifts">0</span></label>
+        <label class="toggle"><input type="checkbox" data-key="likes"/><span class="t-name">Likes</span><span class="t-count" id="t-likes">0</span></label>
+        <label class="toggle"><input type="checkbox" data-key="follows"/><span class="t-name">Follows</span><span class="t-count" id="t-follows">0</span></label>
+        <label class="toggle"><input type="checkbox" data-key="shares"/><span class="t-name">Shares</span><span class="t-count" id="t-shares">0</span></label>
+        <label class="toggle"><input type="checkbox" data-key="joins"/><span class="t-name">Joins</span><span class="t-count" id="t-joins">0</span></label>
+      </div>
+      <div class="hint">Tắt loại event không muốn hiển thị trên overlay. Stats vẫn được cộng.</div>
+    </section>
+
+    <section class="panel panel-goal">
+      <h2 class="panel-title">Stream goal</h2>
+      <form id="goal-form" class="goal-form">
+        <label class="field">
+          <span class="field-label">Label</span>
+          <input id="g-label" type="text" maxlength="48" placeholder="Stream goal" />
+        </label>
+        <div class="goal-row">
+          <label class="field">
+            <span class="field-label">Metric</span>
+            <select id="g-type">
+              <option value="diamonds">Diamonds</option>
+              <option value="likes">Likes</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Target</span>
+            <input id="g-target" type="number" min="0" step="1" placeholder="1000" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Set goal</button>
+      </form>
+      <div class="goal-progress">
+        <div class="goal-progress-head">
+          <span id="g-cur">0</span><span class="sep">/</span><span id="g-tgt">0</span>
+          <span class="goal-pct-inline" id="g-pct">0%</span>
+        </div>
+        <div class="goal-bar"><div class="goal-bar-fill" id="g-fill"></div></div>
+      </div>
+    </section>
+
+    <section class="panel panel-overlays">
+      <h2 class="panel-title">OBS browser sources</h2>
+      <div class="overlay-opts">
+        <label class="toggle compact">
+          <input type="checkbox" id="opt-sound" />
+          <span class="t-name">Sound effects</span>
+          <span class="t-count">Web Audio</span>
+        </label>
+        <div class="hint">Bật để mọi URL copy/open kèm <code>?sound=1</code> — tone nhẹ khi có gift / follow.</div>
+      </div>
+      <div class="overlay-cards" id="overlay-cards"></div>
+    </section>
+
+    <section class="panel panel-log">
+      <h2 class="panel-title">Event log</h2>
+      <ul class="log" id="event-log"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">VLR // FEED  ·  tiktok-live-connector + fastify</span>
+    <span class="mono">github.com/your-handle/vlr-feed</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/control.js"></script>
+</body>
+</html>

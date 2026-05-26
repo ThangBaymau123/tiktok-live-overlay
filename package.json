@@ -1,0 +1,31 @@
+{
+  "name": "vlr-feed",
+  "version": "1.0.0",
+  "description": "TikTok Live overlay studio — Valorant tactical HUD aesthetic. Multi-overlay browser sources for OBS with a dashboard.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "vendor:rebuild": "npm --prefix vendor/tiktok-live-connector install --no-audit --no-fund && npm --prefix vendor/tiktok-live-connector run build"
+  },
+  "keywords": [
+    "tiktok",
+    "live",
+    "overlay",
+    "obs",
+    "streaming",
+    "valorant"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/static": "^7.0.4",
+    "@fastify/websocket": "^10.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "tiktok-live-connector": "file:./vendor/tiktok-live-connector"
+  }
+}

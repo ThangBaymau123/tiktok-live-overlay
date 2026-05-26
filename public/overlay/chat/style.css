@@ -1,0 +1,59 @@
+.feed {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  width: min(420px, 34vw);
+  max-height: calc(100vh - 90px);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 12px 7px 10px;
+}
+
+.body { min-width: 0; }
+.row  { display: flex; align-items: baseline; gap: 6px; margin-bottom: 1px; }
+
+.nickname {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-strong);
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.tag {
+  font-family: "JetBrains Mono", "Share Tech Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  padding: 1px 6px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.card.is-gift  .tag { color: var(--accent-gold); border-color: rgba(196,168,117,0.3); }
+.card.is-red   .tag { color: var(--accent-danger); border-color: rgba(184,120,120,0.3); }
+.card.is-green .tag { color: var(--accent-success); border-color: rgba(136,169,137,0.3); }
+
+.text {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.text .mention { color: var(--accent); }
+.text .hash    { color: var(--accent-warm); }
