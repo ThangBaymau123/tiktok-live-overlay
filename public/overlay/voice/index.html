@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="/shared/vlr.css" />
   <style>
     body { background: transparent; color: var(--text); font-family: "Inter", system-ui, sans-serif; }
+
     .voice-hud {
       position: fixed; top: 14px; left: 14px; right: 14px;
       padding: 8px 14px;
@@ -38,46 +39,142 @@
     .voice-hud .last:empty::before {
       content: "Lắng nghe events…"; color: var(--text-dim); font-style: italic;
     }
-    .voice-hint {
+
+    .voice-panel {
       position: fixed; bottom: 14px; left: 14px; right: 14px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       background: var(--panel-strong);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
       font-size: 12px; color: var(--text-muted);
-      text-align: center;
     }
-    .voice-hint b { color: var(--text); }
-    .activate {
-      display: inline-block;
+    .voice-panel.hide { display: none; }
+
+    .voice-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 8px;
+    }
+    .voice-field {
+      display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    }
+    .voice-field label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .voice-field select,
+    .voice-field input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      color: var(--text-strong);
+      font: 13px "Inter", sans-serif;
+    }
+    .voice-field select { cursor: pointer; }
+
+    .voice-sliders {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .voice-sliders .voice-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-warm);
+    }
+    .voice-sliders .voice-field .val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--accent-warm);
+    }
+
+    .voice-actions { display: flex; gap: 8px; }
+    .voice-actions button {
       padding: 6px 14px;
-      background: var(--accent-warm);
-      color: #1a1d22;
-      border: none; border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
       font: 600 12px "Inter", sans-serif;
       letter-spacing: 0.04em;
       cursor: pointer;
-      margin-left: 6px;
+      background: var(--panel);
+      color: var(--text-strong);
     }
-    .activate:hover { background: #d8aa75; }
+    .voice-actions button:hover { border-color: var(--accent); }
+    .voice-actions .primary {
+      background: var(--accent-warm);
+      color: #1a1d22;
+      border-color: transparent;
+    }
+    .voice-actions .primary:hover { background: #d8aa75; }
+
+    .voice-help {
+      margin: 0; font-size: 11px; color: var(--text-dim);
+    }
+    .voice-help code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--accent);
+      background: rgba(138,169,185,0.08);
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
   </style>
 </head>
 <body>
   <header class="voice-hud muted" id="hud">
     <span class="dot"></span>
     <span class="brand">VLR<span class="brand-accent">//</span>VOICE</span>
-    <span class="lang" id="lang">vi-VN</span>
+    <span class="lang" id="lang"></span>
     <span class="last" id="last"></span>
   </header>
 
-  <div class="voice-hint" id="hint">
-    <p style="margin: 0 0 8px;">Bấm <button class="activate" id="activate">Kích hoạt giọng đọc</button> để bật TTS (cần user gesture).</p>
-    <p style="margin: 0; font-size: 11px; color: var(--text-dim);">
-      Mặc định đọc <b>follow</b> + <b>big gift</b> (≥5💎). Thêm <code>?comments=1</code> nếu muốn đọc cả comment.
-      Nếu HUD báo "⚠ Không có voice vi-VN", cài voice tiếng Việt trong Windows Settings → Time & Language → Speech → Add voices → "Vietnamese".
-      Sau đó add overlay này làm Browser Source trong OBS (tick "Control audio via OBS") để viewer nghe được.
-    </p>
-  </div>
+  <section class="voice-panel" id="panel">
+    <div class="voice-row">
+      <div class="voice-field">
+        <label for="voice-select">Voice (<span id="voice-count">0</span> available)</label>
+        <select id="voice-select"></select>
+      </div>
+      <div class="voice-field">
+        <label for="lang-input">Filter by lang</label>
+        <input type="text" id="lang-input" placeholder="vi, en-US, ja…" />
+      </div>
+      <div class="voice-actions">
+        <button id="test-btn">Đọc thử</button>
+      </div>
+    </div>
+
+    <div class="voice-sliders">
+      <div class="voice-field">
+        <label>Tốc độ <span class="val" id="rate-val">1.0</span></label>
+        <input type="range" id="rate-input" min="0.5" max="2" step="0.1" value="1" />
+      </div>
+      <div class="voice-field">
+        <label>Cao độ <span class="val" id="pitch-val">1.0</span></label>
+        <input type="range" id="pitch-input" min="0" max="2" step="0.1" value="1" />
+      </div>
+      <div class="voice-field">
+        <label>Âm lượng <span class="val" id="volume-val">1.0</span></label>
+        <input type="range" id="volume-input" min="0" max="1" step="0.1" value="1" />
+      </div>
+    </div>
+
+    <div class="voice-row" style="grid-template-columns: 1fr auto; align-items: center; margin-bottom: 8px;">
+      <p class="voice-help">
+        Chọn giọng → "Đọc thử" → "Kích hoạt". Cài thêm voice trong
+        <b>Windows Settings → Time & Language → Speech → Add voices</b>.
+        OBS: dùng <code>?voice=Tên</code> để cố định giọng.
+      </p>
+      <div class="voice-actions">
+        <button class="primary" id="activate">Kích hoạt</button>
+      </div>
+    </div>
+  </section>
 
   <script type="module" src="/overlay/voice/app.js"></script>
 </body>

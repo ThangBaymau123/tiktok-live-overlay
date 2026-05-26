@@ -6,8 +6,8 @@ const OVERLAYS = [
   { id: "events", title: "Events", desc: "Follow / share / join feed phía trên." },
   { id: "stats",  title: "Stats",  desc: "Viewers, likes, diamonds, uptime." },
   { id: "goal",   title: "Goal",   desc: "Progress bar diamond/like." },
-  { id: "marquee", title: "Marquee", desc: "Ticker chạy dưới đáy — follow/gift/share/join cuộn ngang." },
-  { id: "voice",  title: "Voice",  desc: "TTS tiếng Việt — đọc follow/big gift. Cần click activate.", utility: true },
+  { id: "marquee", title: "Marquee", desc: "Ticker chạy dưới đáy — comment/follow/gift/share/join. Add ?comments=0 để tắt chat." },
+  { id: "voice",  title: "Voice",  desc: "TTS đa giọng — chọn voice + lang trong panel; lưu localStorage. Click Kích hoạt.", utility: true },
 ];
 
 const el = (id) => document.getElementById(id);

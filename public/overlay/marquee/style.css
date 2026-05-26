@@ -53,5 +53,15 @@
 .m-item.is-gift        .m-action { color: var(--accent-gold); }
 .m-item.is-share       .m-action { color: var(--accent-warm); }
 .m-item.is-join        .m-action { color: var(--accent); }
+.m-item.is-comment     .m-action { color: var(--text-muted); margin-left: 2px; }
 .m-item.is-placeholder .m-action { color: var(--text-dim); font-style: italic; }
 .m-item.is-placeholder .m-sep    { opacity: 0.25; }
+
+.m-comment {
+  color: var(--text-strong);
+  margin-left: 6px;
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
