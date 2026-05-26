@@ -49,6 +49,12 @@
 .card.is-gift  .tag { color: var(--accent-gold); border-color: rgba(196,168,117,0.3); }
 .card.is-red   .tag { color: var(--accent-danger); border-color: rgba(184,120,120,0.3); }
 .card.is-green .tag { color: var(--accent-success); border-color: rgba(136,169,137,0.3); }
+.card.is-cmd   .tag {
+  color: var(--accent);
+  border-color: rgba(138,169,185,0.45);
+  background: rgba(138,169,185,0.12);
+  font-weight: 700;
+}
 
 .text {
   font-size: 13px;

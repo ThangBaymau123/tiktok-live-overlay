@@ -18,10 +18,12 @@ import { TikTokLiveConnection, WebcastEvent, ControlEvent } from 'tiktok-live-co
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { ok, info, warn, err, dim, startupBanner } from './lib/log.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, 'public');
 const CONFIG_PATH = join(__dirname, 'config.json');
+const PKG = JSON.parse(readFileSync(join(__dirname, 'package.json'), 'utf8'));
 const PORT = parseInt(process.env.HTTP_PORT || '8080', 10);
 
 // ── Config persistence ────────────────────────────────────────────
@@ -261,7 +263,7 @@ class Hub {
     this.connection = conn;
     try {
       const state = await conn.connect();
-      console.log(`Connected to ${this.config.username} (Room ${state.roomId})`);
+      ok(`Connected to ${this.config.username} ${dim(`(room ${state.roomId})`)}`);
       this.setState('connected', { room_id: String(state.roomId) });
       this.reconnectBackoff = 5000;
       // Cache extended gift info (diamond cost lookup).
@@ -269,10 +271,10 @@ class Hub {
         const gifts = await conn.fetchAvailableGifts();
         for (const g of gifts || []) this.giftDiamondMap.set(g.id, g.diamond_count || 0);
       } catch { /* not always available */ }
-    } catch (err) {
-      this.lastError = err.message || String(err);
+    } catch (e) {
+      this.lastError = e.message || String(e);
       const inSec = Math.floor(this.reconnectBackoff / 1000);
-      console.error(`TikTok client error: ${this.lastError}. Reconnect in ${inSec}s.`);
+      warn(`TikTok client error: ${this.lastError}. Reconnect in ${inSec}s.`);
       this.setState('reconnecting', { in_: inSec, error: this.lastError });
       this.reconnectTimer = setTimeout(() => this._runWithRetry(), this.reconnectBackoff);
       this.reconnectBackoff = Math.min(this.reconnectBackoff * 2, 60000);
@@ -289,15 +291,15 @@ class Hub {
 
     conn.on(ControlEvent.DISCONNECTED, () => {
       if (this.stopping) return;
-      console.warn('TikTok disconnected.');
+      warn('TikTok disconnected.');
       const inSec = Math.floor(this.reconnectBackoff / 1000);
       this.setState('reconnecting', { in_: inSec });
       this.reconnectTimer = setTimeout(() => this._runWithRetry(), this.reconnectBackoff);
       this.reconnectBackoff = Math.min(this.reconnectBackoff * 2, 60000);
     });
 
-    conn.on(ControlEvent.ERROR, (err) => {
-      console.error('TikTok error:', err?.message || err);
+    conn.on(ControlEvent.ERROR, (e) => {
+      err('TikTok error:', e?.message || e);
     });
 
     conn.on(WebcastEvent.CHAT, (data) => {
@@ -493,7 +495,7 @@ fastify.post('/api/display', async (req, reply) => {
 
 fastify.get('/ws', { websocket: true }, (socket) => {
   hub.wsClients.add(socket);
-  console.log(`Overlay client connected (${hub.wsClients.size} total)`);
+  info(`Overlay connected ${dim(`(${hub.wsClients.size} active)`)}`);
   socket.send(JSON.stringify({
     type: 'hello',
     config: hub.config,
@@ -503,7 +505,7 @@ fastify.get('/ws', { websocket: true }, (socket) => {
   }));
   socket.on('close', () => {
     hub.wsClients.delete(socket);
-    console.log(`Overlay client disconnected (${hub.wsClients.size} total)`);
+    info(`Overlay disconnected ${dim(`(${hub.wsClients.size} active)`)}`);
   });
   socket.on('error', () => hub.wsClients.delete(socket));
 });
@@ -516,17 +518,17 @@ if (hub.config.username && hub.config.username !== '@username_here') {
 
 try {
   await fastify.listen({ port: PORT, host: '0.0.0.0' });
-  console.log(`VLR // FEED → http://localhost:${PORT}`);
-  console.log(`Dashboard:   http://localhost:${PORT}/`);
-  console.log(`Overlays:    /overlay/chat /gifts /events /stats /goal /marquee /voice`);
-} catch (err) {
-  console.error('Failed to start server:', err);
+  if (process.stdout.isTTY) console.clear();
+  console.log(startupBanner({ port: PORT, version: PKG.version }));
+} catch (e) {
+  err('Failed to start server:', e);
   process.exit(1);
 }
 
 // ── Graceful shutdown ──────────────────────────────────────────────
 const shutdown = async (signal) => {
-  console.log(`\nReceived ${signal}, shutting down...`);
+  console.log();
+  info(`Received ${signal}, shutting down…`);
   hub.stopFlusher();
   await hub.stop();
   await fastify.close();

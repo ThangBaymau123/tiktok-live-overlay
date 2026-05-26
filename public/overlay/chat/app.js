@@ -134,11 +134,18 @@ function makeCardEl(user, tag, variant, fragment) {
 function formatTarget(u) { return u?.startsWith("@") ? u : "@" + (u || "—"); }
 
 // ─────────────────────────────────────────────────────────────
-// USER CONTRIBUTION — classifyComment(comment, user)
-// Trả về { tag, variant }. variant: "is-gift" | "is-red" | "is-green" | null
+// classifyComment(comment, user) → { tag, variant }
+//   variant: "is-cmd" | "is-gift" | "is-red" | "is-green" | null
+// MOD beats CMD beats ASK so moderator commands still read as MOD.
+// Commands: comments starting with ! / or . followed by a word.
 // ─────────────────────────────────────────────────────────────
+const CMD_RE = /^[!/.]([\p{L}\p{N}_-]{1,16})/u;
+
 function classifyComment(comment, user) {
+  const c = (comment || "").trim();
   if (user?.is_moderator) return { tag: "MOD", variant: "is-gift" };
-  if (comment.trim().endsWith("?")) return { tag: "ASK", variant: null };
+  const m = c.match(CMD_RE);
+  if (m) return { tag: "!" + m[1].toUpperCase(), variant: "is-cmd" };
+  if (c.endsWith("?")) return { tag: "ASK", variant: null };
   return { tag: null, variant: null };
 }

@@ -129,6 +129,7 @@ body[data-state="disconnected"] .vlr-status-text { color: var(--accent-danger); 
 .vlr-card.is-gift  { border-left-color: var(--accent-gold); }
 .vlr-card.is-red   { border-left-color: var(--accent-danger); }
 .vlr-card.is-green { border-left-color: var(--accent-success); }
+.vlr-card.is-cmd   { border-left-color: var(--accent); background: rgba(138, 169, 185, 0.08); }
 
 /* Animations — gentle, no skew/blur. */
 @keyframes vlr-slide-in {
