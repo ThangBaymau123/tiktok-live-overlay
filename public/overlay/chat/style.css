@@ -24,7 +24,7 @@
 .row  { display: flex; align-items: baseline; gap: 6px; margin-bottom: 1px; }
 
 .nickname {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
   color: var(--text-strong);
   letter-spacing: 0;
@@ -32,6 +32,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 220px;
+  text-shadow: var(--text-shadow-stream);
 }
 
 .tag {
@@ -51,9 +52,11 @@
 
 .text {
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.35;
-  color: var(--text);
+  color: var(--text-strong);
   overflow-wrap: anywhere;
+  text-shadow: var(--text-shadow-stream);
 }
 .text .mention { color: var(--accent); }
 .text .hash    { color: var(--accent-warm); }

@@ -71,8 +71,12 @@
   </header>
 
   <div class="voice-hint" id="hint">
-    Bấm <button class="activate" id="activate">Kích hoạt giọng đọc</button> để bật TTS (cần user gesture).
-    Sau đó add overlay này làm Browser Source trong OBS để nghe giọng đọc.
+    <p style="margin: 0 0 8px;">Bấm <button class="activate" id="activate">Kích hoạt giọng đọc</button> để bật TTS (cần user gesture).</p>
+    <p style="margin: 0; font-size: 11px; color: var(--text-dim);">
+      Mặc định đọc <b>follow</b> + <b>big gift</b> (≥5💎). Thêm <code>?comments=1</code> nếu muốn đọc cả comment.
+      Nếu HUD báo "⚠ Không có voice vi-VN", cài voice tiếng Việt trong Windows Settings → Time & Language → Speech → Add voices → "Vietnamese".
+      Sau đó add overlay này làm Browser Source trong OBS (tick "Control audio via OBS") để viewer nghe được.
+    </p>
   </div>
 
   <script type="module" src="/overlay/voice/app.js"></script>

@@ -61,19 +61,33 @@ function _fallback(user) {
 }
 
 // Apply preview background when ?bg=1 is set.
-// Also: inject a theme stylesheet when ?theme=name is set.
+// Inject a theme stylesheet when ?theme=name is set.
+// Override panel opacity with ?solid=N (0-100) — higher = more opaque.
 const VALID_THEMES = new Set(["valorant", "cyberpunk", "pastel", "synthwave", "minimal"]);
 export function vlrPreview() {
   const p = new URLSearchParams(location.search);
   if (p.has("bg")) document.body.classList.add("preview");
+
   const theme = p.get("theme");
   if (theme && VALID_THEMES.has(theme)) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = `/themes/${theme}.css`;
     link.dataset.theme = theme;
-    // Place AFTER vlr.css so theme overrides win the cascade.
     document.head.appendChild(link);
+  }
+
+  // Manual opacity override — useful if 50% default too transparent on bright streams.
+  const solid = parseInt(p.get("solid") || "0", 10);
+  if (solid > 0 && solid <= 100) {
+    const a = (solid / 100).toFixed(2);
+    const style = document.createElement("style");
+    style.textContent = `:root {
+      --panel: rgba(33, 37, 44, ${a});
+      --panel-strong: rgba(33, 37, 44, ${a});
+      --panel-soft: rgba(33, 37, 44, ${Math.max(0, solid - 20) / 100});
+    }`;
+    document.head.appendChild(style);
   }
 }
 

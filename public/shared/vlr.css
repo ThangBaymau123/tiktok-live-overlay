@@ -5,10 +5,13 @@
 
 :root {
   --bg: transparent;
-  /* All overlay panels at 50% opacity so the underlying stream is visible. */
+  /* All overlay panels at 50% opacity so the underlying stream is visible.
+     Override per overlay with URL param ?solid=70 → see vlrPreview() in ws.js. */
   --panel: rgba(33, 37, 44, 0.50);
   --panel-strong: rgba(33, 37, 44, 0.50);
   --panel-soft: rgba(33, 37, 44, 0.30);
+  /* Subtle text shadow so chat text stays readable on bright stream backgrounds. */
+  --text-shadow-stream: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 8px rgba(0, 0, 0, 0.5);
 
   --text: #c2bfb7;
   --text-strong: #d9d6cd;
