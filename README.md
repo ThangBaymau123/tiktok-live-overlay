@@ -20,6 +20,13 @@
 
 Dashboard + 8 overlay realtime cho streamer TikTok Live. Co-op mini-games (Boss Battle, Quest Board, Spotlight) kích thích interaction & gift mà không vi phạm policy gambling.
 
+[![CI](https://img.shields.io/github/actions/workflow/status/ThangBaymau123/tiktok-live-overlay/ci.yml?branch=main&label=CI&logo=github)](https://github.com/ThangBaymau123/tiktok-live-overlay/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/ThangBaymau123/tiktok-live-overlay?color=blue)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A518-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Stars](https://img.shields.io/github/stars/ThangBaymau123/tiktok-live-overlay?style=flat&logo=github)](https://github.com/ThangBaymau123/tiktok-live-overlay/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/ThangBaymau123/tiktok-live-overlay)](https://github.com/ThangBaymau123/tiktok-live-overlay/commits/main)
+[![Latest release](https://img.shields.io/github/v/release/ThangBaymau123/tiktok-live-overlay?include_prereleases&color=orange)](https://github.com/ThangBaymau123/tiktok-live-overlay/releases)
+
 [Quick start](#quick-start) · [Overlays](#overlays) · [Games](#games) · [Dashboard](#dashboard) · [API](#rest-api) · [Customization](#customization)
 
 ---
