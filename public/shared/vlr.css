@@ -5,9 +5,10 @@
 
 :root {
   --bg: transparent;
-  --panel: rgba(33, 37, 44, 0.88);
-  --panel-strong: rgba(33, 37, 44, 0.96);
-  --panel-soft: rgba(33, 37, 44, 0.55);
+  /* All overlay panels at 50% opacity so the underlying stream is visible. */
+  --panel: rgba(33, 37, 44, 0.50);
+  --panel-strong: rgba(33, 37, 44, 0.50);
+  --panel-soft: rgba(33, 37, 44, 0.30);
 
   --text: #c2bfb7;
   --text-strong: #d9d6cd;

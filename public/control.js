@@ -1,14 +1,11 @@
 import { vlrConnect, vlrApplyStatus, vlrFormat } from "/shared/ws.js";
 
 const OVERLAYS = [
-  { id: "chat",      title: "Chat",      desc: "Bình luận realtime, highlight @mention và #hashtag." },
-  { id: "gifts",     title: "Gifts",     desc: "Alert lớn + top gifter podium." },
-  { id: "events",    title: "Events",    desc: "Follow / share / join feed phía trên." },
-  { id: "stats",     title: "Stats",     desc: "Viewers, likes, diamonds, uptime." },
-  { id: "goal",      title: "Goal",      desc: "Progress bar diamond/like." },
-  { id: "boss",      title: "Boss",      desc: "Co-op: viewer chung tay đánh boss bằng like/gift.", game: true },
-  { id: "quests",    title: "Quests",    desc: "Co-op missions: cộng đồng cùng hoàn thành mục tiêu.", game: true },
-  { id: "spotlight", title: "Spotlight", desc: "Pin gift lớn / follow ra center stage 4-5s.", game: true },
+  { id: "chat",   title: "Chat",   desc: "Bình luận realtime, highlight @mention và #hashtag." },
+  { id: "gifts",  title: "Gifts",  desc: "Alert lớn + top gifter podium." },
+  { id: "events", title: "Events", desc: "Follow / share / join feed phía trên." },
+  { id: "stats",  title: "Stats",  desc: "Viewers, likes, diamonds, uptime." },
+  { id: "goal",   title: "Goal",   desc: "Progress bar diamond/like." },
 ];
 
 const el = (id) => document.getElementById(id);

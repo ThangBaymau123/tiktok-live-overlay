@@ -39,8 +39,7 @@ jobs:
           sleep 5
           echo "--- Health probes ---"
           for url in / /api/status /control.js /shared/ws.js /shared/sound.js \
-                    /overlay/chat /overlay/gifts /overlay/events /overlay/stats /overlay/goal \
-                    /overlay/boss /overlay/quests /overlay/spotlight; do
+                    /overlay/chat /overlay/gifts /overlay/events /overlay/stats /overlay/goal; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:8090$url")
             echo "  $code  $url"
             if [ "$code" != "200" ]; then

@@ -56,7 +56,7 @@
   font-weight: 500;
   font-size: 10px;
   color: var(--text-strong);
-  background: rgba(33, 37, 44, 0.85);
+  background: rgba(33, 37, 44, 0.50);
   padding: 1px 6px;
   border-radius: 3px;
 }
