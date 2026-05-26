@@ -303,6 +303,9 @@ class Hub {
     });
 
     conn.on(WebcastEvent.CHAT, (data) => {
+      // tiktok-live-connector ≥2.x emits raw v3 proto: `content` holds the
+      // comment text. Older versions used `comment`. Keep both for safety.
+      const text = data.content ?? data.comment ?? '';
       this.stats.commentCount++;
       this.markStatsDirty();
       if (!this.displayOn('comments')) return;
@@ -310,16 +313,19 @@ class Hub {
       this.broadcast({
         type: 'comment',
         user: userPayload(data.user),
-        comment: data.comment || '',
+        comment: text,
       });
     });
 
     conn.on(WebcastEvent.GIFT, (data) => {
       // Filter mid-streak: streakable gifts only emit on streak end.
-      if (data.giftType === 1 && !data.repeatEnd) return;
+      // v3 proto: data.gift.type ; legacy: data.giftType. repeatEnd is 0/1 (number) in v3.
+      const giftType = data.gift?.type ?? data.giftType;
+      if (giftType === 1 && !data.repeatEnd) return;
 
       const repeat = Math.max(parseInt(data.repeatCount ?? 1, 10) || 1, 1);
       const diamondUnit = parseInt(
+        data.gift?.diamondCount ??
         data.diamondCount ??
         data.gift?.diamond_count ??
         this.giftDiamondMap.get(data.giftId) ??
@@ -336,7 +342,7 @@ class Hub {
         type: 'gift',
         user,
         gift: {
-          name: data.giftName || 'gift',
+          name: data.gift?.name ?? data.giftName ?? 'gift',
           image: extractFirstUrl(data.gift?.image),
           diamond_count: diamondUnit,
           repeat_count: repeat,
@@ -347,9 +353,10 @@ class Hub {
     });
 
     conn.on(WebcastEvent.LIKE, (data) => {
-      const count = parseInt(data.likeCount ?? 1, 10) || 1;
+      // v3 proto: `count` (number) + `total` (string). Legacy: `likeCount`+`totalLikeCount`.
+      const count = parseInt(data.count ?? data.likeCount ?? 1, 10) || 1;
       this.stats.likesTotal += count;
-      const totalReported = parseInt(data.totalLikeCount ?? 0, 10) || 0;
+      const totalReported = parseInt(data.total ?? data.totalLikeCount ?? 0, 10) || 0;
       if (totalReported > this.stats.likesTotal) this.stats.likesTotal = totalReported;
       this.markStatsDirty();
       if (!this.displayOn('likes')) return;
@@ -393,7 +400,8 @@ class Hub {
     });
 
     conn.on(WebcastEvent.ROOM_USER, (data) => {
-      const total = parseInt(data.viewerCount ?? 0, 10) || 0;
+      // v3 proto: `totalUser` (string). Legacy: `viewerCount` (number).
+      const total = parseInt(data.totalUser ?? data.viewerCount ?? data.total ?? 0, 10) || 0;
       this.stats.viewers = total;
       if (total !== this.lastViewerTotal) {
         this.lastViewerTotal = total;
@@ -407,13 +415,22 @@ class Hub {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
+// v3 proto User has `displayId` (the @handle) and `avatarThumb`/`avatarMedium`
+// ImageModels. Older legacy shapes used `uniqueId` and `profilePicture`. Try
+// both so we keep working across library versions.
 function userPayload(user) {
   if (!user) return { nickname: 'anon', unique_id: 'anon', avatar: null };
+  const uid = user.displayId || user.uniqueId || 'anon';
   return {
-    nickname: user.nickname || user.uniqueId || 'anon',
-    unique_id: user.uniqueId || 'anon',
-    avatar: extractFirstUrl(user.profilePicture) || extractFirstUrl(user.avatar) || null,
-    is_moderator: !!user.isModerator,
+    nickname: user.nickname || uid,
+    unique_id: uid,
+    avatar:
+      extractFirstUrl(user.avatarThumb) ||
+      extractFirstUrl(user.avatarMedium) ||
+      extractFirstUrl(user.profilePicture) ||
+      extractFirstUrl(user.avatar) ||
+      null,
+    is_moderator: !!(user.isModerator || user.isModeratorOfAnchor),
     is_subscriber: !!user.isSubscriber,
   };
 }
